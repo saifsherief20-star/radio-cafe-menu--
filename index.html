@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120d09">
+<title>RADIO CAFE — Digital Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{--bg:#120d09;--card:#1d1510;--cream:#f3e7d3;--muted:#c6b39a;--gold:#c49a5a;--line:#ffffff22;--white:#fffaf2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -10%,#c49a5a33,transparent 34%),linear-gradient(#120d09,#0b0806);color:var(--cream);font-family:Montserrat,Arial,sans-serif}
+button{font:inherit}.top{position:sticky;top:0;z-index:20;background:#120d09e8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center}.brand{margin:auto;text-align:center;line-height:.75}.brand b{font:700 43px "Cormorant Garamond";letter-spacing:-2px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:6px;margin-left:6px}
+.circle{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#ffffff09;color:var(--cream);cursor:pointer}
+.hero{max-width:1100px;margin:auto;text-align:center;padding:50px 18px 25px}.waves{color:var(--gold);letter-spacing:8px;font-size:13px}.hero h1{font:700 clamp(60px,12vw,105px)/.8 "Cormorant Garamond";letter-spacing:-4px;margin:18px 0 8px}.hero p{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.search{max-width:650px;margin:25px auto 0;border:1px solid var(--line);background:#ffffff08;border-radius:16px;padding:0 15px;display:flex}.search span{padding-top:14px}.search input{width:100%;border:0;outline:0;background:none;color:var(--white);padding:14px;font-size:14px}
+.cats{max-width:1100px;margin:auto;padding:5px 18px 20px;display:flex;gap:8px;overflow:auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cat{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:none;color:var(--muted);padding:9px 14px;font-size:10px;cursor:pointer}.cat.active{background:var(--gold);color:#170f09;border-color:var(--gold)}
+main{max-width:1100px;margin:auto;padding:0 18px 110px}.section{margin-top:30px}.head{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.head h2{font:700 32px "Cormorant Garamond";margin:0;color:var(--white)}.head span{font-size:10px;letter-spacing:2px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{position:relative;min-height:260px;padding:16px 52px 14px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#ffffff0e,#ffffff03);transition:.2s}.item:hover{transform:translateY(-2px);border-color:#c49a5a88}.photo{width:100%;height:155px;object-fit:cover;display:block;border-radius:12px;margin-bottom:12px;border:1px solid #c49a5a44;background:#24170f}.item h3{margin:0 0 8px;font-size:13px;color:var(--white)}.dots{border-bottom:1px dotted #f3e7d333;margin-bottom:8px}.price{font:700 23px "Cormorant Garamond";color:var(--gold)}.add{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;border:1px solid #c49a5a66;background:#c49a5a1c;color:var(--gold);font-size:21px;cursor:pointer}.note{border:1px solid var(--line);border-radius:14px;text-align:center;padding:11px;color:var(--muted);font-size:10px;line-height:1.8;margin-top:9px}.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+.bottom{position:fixed;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));display:flex;gap:8px}.cartbtn{flex:1;border:0;border-radius:15px;background:var(--gold);color:#170f09;font-weight:700;padding:14px;cursor:pointer}.ar{border:1px solid var(--line);border-radius:15px;background:#1b130e;color:var(--cream);padding:0 17px;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;z-index:60;background:#000b;backdrop-filter:blur(5px)}.overlay.show{display:block}.sheet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);max-height:85vh;overflow:auto;background:#17100c;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:20px}.sheettop{display:flex;justify-content:space-between;align-items:center}.sheet h2{font:700 32px "Cormorant Garamond";margin:0}.close{border:0;background:none;color:var(--cream);font-size:27px;cursor:pointer}.row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.name{flex:1;font-size:12px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--cream);cursor:pointer}.total{display:flex;justify-content:space-between;padding:18px 0}.order{width:100%;border:0;border-radius:14px;padding:15px;background:#f0e0c5;color:#170f09;font-weight:700;cursor:pointer}.small{color:var(--muted);font-size:9px;text-align:center;line-height:1.6}
+.hide{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.photo{height:145px}.brand b{font-size:35px}.hero{padding-top:35px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav"><button class="circle" onclick="scrollTo(0,0)">⌂</button><div class="brand"><b>radio</b><small>CAFE</small></div><button class="circle" onclick="openCart()">🛒</button></nav></header>
+<section class="hero"><div class="waves">◀ ─── )) RADIO (( ─── ▶</div><h1>RADIO</h1><p>Good Coffee · Good Music · Good Mood</p><div class="note" style="max-width:520px;margin:18px auto 0">A unified warm-brown product photography style — every item now has a matching visual.</div><div class="search"><span>⌕</span><input id="q" placeholder="Search the menu..." oninput="search()"></div></section>
+<div class="cats">
+<button class="cat active" onclick="filter('all',this)">ALL</button><button class="cat" onclick="filter('milkshake',this)">MILKSHAKE</button><button class="cat" onclick="filter('desserts',this)">DESSERTS</button><button class="cat" onclick="filter('cold',this)">COLD DRINKS</button><button class="cat" onclick="filter('hot',this)">HOT DRINKS</button><button class="cat" onclick="filter('frappe',this)">FRAPPÉ</button><button class="cat" onclick="filter('juices',this)">JUICES</button>
+</div>
+<main id="menu"></main>
+<div class="bottom"><button class="ar" onclick="this.textContent=this.textContent==='AR'?'EN':'AR'">AR</button><button class="cartbtn" onclick="openCart()">VIEW ORDER <span id="count">(0)</span></button></div>
+
+<div class="overlay" id="overlay" onclick="closeCart(event)"><div class="sheet">
+<div class="sheettop"><h2>Your Order</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cart"></div><div class="total"><b>Total</b><b id="total">0 EGP</b></div>
+<button class="order" onclick="whatsapp()">ORDER VIA WHATSAPP</button>
+<p class="small">To activate WhatsApp ordering, replace the phone number in the code with RADIO CAFE's WhatsApp number. POS/cashier integration can be added later if the cashier system provides an API.</p>
+</div></div>
+
+<script>
+
+const imageMap={
+"Vanilla":"vanilla.jpg","Chocolate":"chocolate.jpg","Strawberry":"strawberry.jpg","Mango":"mango.jpg","Caramel":"caramelfrappe.jpg",
+"Oreo":"oreo.jpg","Lotus":"lotus.jpg","Nutella":"chocolate.jpg","Snickers":"chocolate.jpg","KitKat":"chocolate.jpg",
+"Cheesecake":"cheesecake.jpg","Molten Cake":"molten.jpg","Hot Cake":"hotchocolate.jpg","Mini Pancake":"lotuscake.jpg","Waffle":"lotuscake.jpg",
+"Iced Latte":"icedlatte.jpg","Spanish Latte":"spanishlatte.jpg","Spanish Pistachio":"spanishlatte.jpg","Iced Mocha":"icedmocha.jpg",
+"Iced Mocha Dark / White":"icedmocha.jpg","Iced Mocha Strawberry Caramel":"strawberry.jpg","Mojito Classic":"lemonmint.jpg","Mojito + Flavor":"lemonmint.jpg",
+"Mojito Red Bull":"blueocean.jpg","Frappe All Flavors":"mochafrappe.jpg","Milksk":"vanilla.jpg",
+"Tea":"hotchocolate.jpg","English Tea":"hotchocolate.jpg","Turkish Coffee":"americano.jpg","Hot Seder":"hotchocolate.jpg",
+"Hot Chocolate":"hotchocolate.jpg","Espresso":"espresso.jpg","Americano":"americano.jpg","Cortado":"latte.jpg","Mocha":"mocha.jpg",
+"Latte Hot & Spanish":"latte.jpg","Cappuccino":"cappuccino.jpg","Nescafe":"americano.jpg","Hazelnut Coffee":"hazelnutfrappe.jpg","Salep Classic":"hotchocolate.jpg",
+"Classic Frappe":"vanillafrappe.jpg","Caramel Frappe":"caramelfrappe.jpg","Mocha Frappe":"mochafrappe.jpg","Chocolate Frappe":"chocolate.jpg",
+"White Chocolate Frappe":"vanillafrappe.jpg","Vanilla Frappe":"vanillafrappe.jpg","Hazelnut Frappe":"hazelnutfrappe.jpg","Lotus Frappe":"lotusfrappe.jpg",
+"Oreo Frappe":"oreofrappe.jpg","Pistachio Frappe":"hazelnutfrappe.jpg","Spanish Latte Frappe":"spanishlatte.jpg","Caramel Macchiato Frappe":"caramelfrappe.jpg",
+"Apple":"kiwi.jpg","Mango":"mangojuice.jpg","Guava":"guava.jpg","Watermelon with Milk":"strawberryjuice.jpg","Lemon":"lemonmint.jpg",
+"Banana with Milk":"mangojuice.jpg","Cocktail":"strawberryjuice.jpg","Orange":"orange.jpg","Strawberry":"strawberryjuice.jpg"
+};
+
+const data={
+"milkshake":[["Vanilla",70],["Chocolate",70],["Strawberry",70],["Mango",70],["Caramel",70],["Oreo",70],["Lotus",70],["Nutella",70],["Snickers",70],["KitKat",70]],
+"desserts":[["Cheesecake",70],["Molten Cake",60],["Hot Cake",60],["Mini Pancake",60],["Waffle",60]],
+"cold":[["Iced Latte",70],["Spanish Latte",75],["Spanish Pistachio",75],["Iced Mocha",80],["Iced Mocha Dark / White",65],["Iced Mocha Strawberry Caramel",90],["Mojito Classic",40],["Mojito + Flavor",50],["Mojito Red Bull",100],["Frappe All Flavors",70],["Milksk",70]],
+"hot":[["Tea",15],["English Tea",20],["Turkish Coffee",25],["Hot Seder",40],["Hot Chocolate",40],["Espresso",40],["Americano",40],["Cortado",45],["Mocha",45],["Latte Hot & Spanish",50],["Cappuccino",50],["Nescafe",40],["Hazelnut Coffee",40],["Salep Classic",35]],
+"frappe":[["Classic Frappe",80],["Caramel Frappe",90],["Mocha Frappe",90],["Chocolate Frappe",90],["White Chocolate Frappe",90],["Vanilla Frappe",85],["Hazelnut Frappe",90],["Lotus Frappe",95],["Oreo Frappe",95],["Pistachio Frappe",100],["Spanish Latte Frappe",95],["Caramel Macchiato Frappe",100]],
+"juices":[["Apple",45],["Mango",50],["Guava",40],["Watermelon with Milk",60],["Lemon",45],["Banana with Milk",50],["Cocktail",60],["Orange",40],["Strawberry",45]]
+};
+const titles={milkshake:"Milkshake",desserts:"Desserts",cold:"Cold Drinks",hot:"Hot Drinks",frappe:"Frappé",juices:"Juices"};
+let cart=[],active="all";
+function render(){
+ const menu=document.getElementById("menu");menu.innerHTML="";
+ Object.entries(data).forEach(([cat,items],si)=>{
+  if(active!=="all"&&active!==cat)return;
+  let s=document.createElement("section");s.className="section";s.dataset.section=cat;
+  s.innerHTML=`<div class="head"><h2>${titles[cat]}</h2><span>0${si+1}</span></div><div class="grid"></div>`;
+  let g=s.querySelector(".grid");
+  items.forEach(([n,p])=>{let a=document.createElement("article");a.className="item";a.dataset.name=n.toLowerCase();a.innerHTML=`<img class="photo" src="images/${imageMap[n]||"vanilla.jpg"}" alt="${n}" loading="lazy"><h3>${n}</h3><div class="dots"></div><div class="price">${p} EGP</div><button class="add">+</button>`;a.querySelector(".add").onclick=()=>add(n,p);g.appendChild(a)});
+  if(cat==="cold")s.insertAdjacentHTML("beforeend",'<div class="note"><b>MOJITO FLAVORS</b><br>Mint · Lemon · Strawberry · Blue Lagoon · Passion Fruit · Green Apple</div>');
+  menu.appendChild(s);
+ });
+}
+function filter(cat,b){active=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("q").value="";render()}
+function search(){let q=document.getElementById("q").value.toLowerCase().trim();if(!q){render();return}active="all";document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));document.querySelector(".cat").classList.add("active");render();let found=0;document.querySelectorAll(".item").forEach(x=>{let ok=x.dataset.name.includes(q);x.classList.toggle("hide",!ok);if(ok)found++});document.querySelectorAll(".section").forEach(s=>s.style.display=[...s.querySelectorAll(".item")].some(x=>!x.classList.contains("hide"))?"block":"none");if(!found)document.getElementById("menu").insertAdjacentHTML("beforeend",'<div class="empty" style="display:block">No items found.</div>')}
+function add(name,price){let x=cart.find(i=>i.name===name);x?x.qty++:cart.push({name,price,qty:1});update()}
+function qty(name,d){let x=cart.find(i=>i.name===name);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(i=>i.name!==name);update()}
+function update(){document.getElementById("count").textContent="("+cart.reduce((s,x)=>s+x.qty,0)+")";let c=document.getElementById("cart");if(!cart.length){c.innerHTML='<p style="text-align:center;color:#c6b39a;padding:20px">Your order is empty.</p>';document.getElementById("total").textContent="0 EGP";return}c.innerHTML=cart.map(x=>`<div class="row"><div class="name">${x.name}<br><small style="color:#c6b39a">${x.price} EGP</small></div><div class="qty"><button onclick="qty('${x.name.replace(/'/g,"\\'")}',-1)">−</button><b>${x.qty}</b><button onclick="qty('${x.name.replace(/'/g,"\\'")}',1)">+</button></div></div>`).join("");document.getElementById("total").textContent=cart.reduce((s,x)=>s+x.price*x.qty,0)+" EGP"}
+function openCart(){document.getElementById("overlay").classList.add("show");update()}function closeCart(e){if(!e||e.target.id==="overlay")document.getElementById("overlay").classList.remove("show")}
+function whatsapp(){if(!cart.length)return alert("Your order is empty.");const phone="201000000000";const lines=cart.map(x=>`${x.name} x${x.qty} = ${x.price*x.qty} EGP`).join("\n");const total=cart.reduce((s,x)=>s+x.price*x.qty,0);open("https://wa.me/"+phone+"?text="+encodeURIComponent("Hello RADIO CAFE!\n\nNew order:\n"+lines+"\n\nTotal: "+total+" EGP"),"_blank")}
+render();update();
+</script>
+</body>
+</html>
